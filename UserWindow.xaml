@@ -1,0 +1,55 @@
+﻿<Window x:Class="prac11_RPO.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:prac11_RPO"
+        Title="Домашний кулинар" Height="500" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TreeView x:Name="Tree" Grid.Column="0" SelectedItemChanged="Tree_Selected">
+            <TreeView.ItemTemplate>
+                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                    <TextBlock Text="{Binding Name}"/>
+                </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+
+        <ListView x:Name="RecipesList" Grid.Column="1" SelectionChanged="Recipe_Selected">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Title}" Width="120"/>
+                        <TextBlock Text=" Порций: "/>
+                        <ComboBox Width="50"
+                                  ItemsSource="{x:Static local:DataStore.ServingsRange}"
+                                  SelectedItem="{Binding Servings, Mode=TwoWay}"
+                                  SelectionChanged="Servings_Changed"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Column="2" Margin="5">
+            <TextBlock x:Name="TitleText" Text="Выберите рецепт"/>
+            <DataGrid x:Name="Grid" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,5,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ингредиент" Binding="{Binding Name}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Qty, StringFormat=0.##}" IsReadOnly="True"/>
+                    <DataGridTemplateColumn Header="Единицы">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{x:Static local:DataStore.Units}"
+                                          SelectedItem="{Binding Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          SelectionChanged="Unit_Changed"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
